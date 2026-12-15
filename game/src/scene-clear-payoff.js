@@ -46,7 +46,7 @@
       ctx.fill();
     }
     ctx.restore();
-    confetti(ctx, t, 150);
+    confetti(ctx, t, 260);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = '900 84px "Trebuchet MS", Verdana, sans-serif';
     ctx.lineWidth = 14; ctx.strokeStyle = '#ffffff';
@@ -62,12 +62,12 @@
     ctx.translate(640, 196);
     ctx.rotate(Math.sin(t * 1.9) * 0.09);
     ctx.translate(0, 92);
-    TH.drawBell(ctx, 1.55, TH.GOLD);
+    TH.drawBell(ctx, 2.05, TH.GOLD);
     ctx.restore();
     // three big stars
     for (var s = 0; s < 3; s++) {
       var pop = 1 + Math.sin(t * 3 + s * 1.1) * 0.06;
-      TH.drawStar(ctx, 640 + (s - 1) * 118, 428, 46 * pop, -Math.PI / 2,
+      TH.drawStar(ctx, 640 + (s - 1) * 146, 428, 60 * pop, -Math.PI / 2,
                   s < stats.stars ? TH.GOLD : 'rgba(18,53,91,0.16)');
     }
     var bw = 252, gap = 22, x0 = 640 - (bw * 4 + gap * 3) / 2;

@@ -72,6 +72,27 @@
     ctx.restore();
   }
 
+  // Floating "+1,800" score popup above the latest find, both panels.
+  function drawScorePopup(ctx, panelX, panelY, popup, now) {
+    if (!popup) return;
+    var age = now - popup.at;
+    if (age < 0 || age > 1.6) return;
+    var x = Math.max(panelX + 70, Math.min(panelX + TH.PANEL.w - 70, panelX + popup.diff.x));
+    var y = panelY + popup.diff.y - 74 - age * 34;
+    ctx.save();
+    ctx.globalAlpha = age > 1.1 ? 1 - (age - 1.1) / 0.5 : 1;
+    ctx.font = '900 44px "Trebuchet MS", Verdana, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var label = '+' + popup.gain.toLocaleString('en-US');
+    ctx.lineWidth = 10; ctx.strokeStyle = '#ffffff';
+    ctx.strokeText(label, x, y);
+    ctx.fillStyle = '#e4572e';
+    ctx.fillText(label, x, y);
+    star(ctx, x - 86, y - 6, 17, age * 2, TH.GOLD);
+    star(ctx, x + 86, y - 6, 17, -age * 2, TH.GOLD);
+    ctx.restore();
+  }
+  TH.drawScorePopup = drawScorePopup;
   TH.drawFoundRings = drawFoundRings;
   TH.drawWrongMark = drawWrongMark;
 })();

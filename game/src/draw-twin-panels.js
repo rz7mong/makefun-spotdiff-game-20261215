@@ -64,6 +64,8 @@
     }
     TH.drawFoundRings(ctx, LEFT_X, PANEL_Y, state.found, now);
     TH.drawFoundRings(ctx, RIGHT_X, PANEL_Y, state.found, now);
+    TH.drawScorePopup(ctx, LEFT_X, PANEL_Y, state.popup, now);
+    TH.drawScorePopup(ctx, RIGHT_X, PANEL_Y, state.popup, now);
     TH.drawWrongMark(ctx, state.wrongMark, now);
   }
 

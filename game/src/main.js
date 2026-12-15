@@ -49,7 +49,7 @@
       remaining: scene.seconds, elapsed: 0,
       combo: 0, bestCombo: 0, lastFindAt: null,
       score: 0, clicks: 0, correctClicks: 0,
-      hintQuad: null, hintUntil: -1,
+      hintQuad: null, hintUntil: -1, popup: null,
       lensOn: false, lens: { x: 300, y: 271 },
       wrongMark: null, over: null, clearStats: null
     };
@@ -125,7 +125,9 @@
         state.foundSet[d.index] = true;
         state.found.push({ diff: d, order: state.found.length + 1, at: now });
         var combo = TH.registerFind(state, now);
-        state.score += 800 + combo * 200;
+        var gain = 800 + combo * 200;
+        state.score += gain;
+        state.popup = { diff: d, gain: gain, at: now };
         TH.soundFind(combo);
         if (state.found.length === state.scene.diffs.length) finishClear();
         return 'found';
@@ -186,14 +188,24 @@
     ctx.fillStyle = TH.NAVY;
     ctx.fillText('SCORE ' + state.score.toLocaleString('en-US'), 1264, 58);
     // level pill
-    TH.rr(ctx, 16, 44, 292, 44, 22);
+    TH.rr(ctx, 16, 40, 292, 40, 20);
     ctx.fillStyle = state.scene.accent; ctx.fill();
     ctx.lineWidth = 4.5; ctx.strokeStyle = TH.NAVY; ctx.stroke();
     ctx.font = '900 27px "Trebuchet MS", Verdana, sans-serif';
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffffff';
-    ctx.fillText((state.sceneIndex + 1) + ' · ' + state.scene.name, 162, 67);
+    ctx.fillText((state.sceneIndex + 1) + ' · ' + state.scene.name, 162, 61);
+    // systems strip: scene progress, stars banked, click accuracy
+    var totalStars = progress.reduce(function (a, p) { return a + (p.stars || 0); }, 0);
+    var acc = state.clicks ? Math.round(state.correctClicks / state.clicks * 100) : 100;
+    TH.rr(ctx, 16, 86, 308, 36, 18);
+    ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = TH.NAVY; ctx.stroke();
+    ctx.font = '900 22px "Trebuchet MS", Verdana, sans-serif';
+    ctx.textAlign = 'center'; ctx.fillStyle = TH.NAVY;
+    ctx.fillText('SCENE ' + (state.sceneIndex + 1) + '/8 \u2605' + totalStars +
+                 '/24 ACC ' + acc + '%', 170, 105);
     // hearts
-    TH.drawHearts(ctx, 44, 108, state.hearts);
+    TH.drawHearts(ctx, 44, 140, state.hearts);
     // giant counter + magnifier row
     TH.drawCounter(ctx, 640, 66, state.found.length, state.scene.diffs.length);
     // combo badge in the gap between the panel labels
@@ -318,6 +330,11 @@
       state.hearts = 3; state.hints = 3;
       state.combo = 5; state.bestCombo = 5; state.lastFindAt = now;
       state.score = 12450; state.remaining = 107; state.elapsed = 73;
+      state.clicks = 5; state.correctClicks = 4;
+      progress = defaultProgress();
+      progress[0].stars = 3; progress[1].stars = 3; progress[2].stars = 2;
+      state.found[3].at = now - 0.45;
+      state.popup = { diff: state.found[3].diff, gain: 1800, at: now - 0.45 };
     } else if (name === 'gallery') {
       t = 1.35;
       screen = 'gallery';
@@ -334,6 +351,9 @@
       state.hearts = 2; state.hints = 2;
       state.combo = 3; state.bestCombo = 4; state.lastFindAt = now;
       state.score = 14980; state.remaining = 24; state.elapsed = 141;
+      state.clicks = 9; state.correctClicks = 8;
+      progress = defaultProgress();
+      progress[0].stars = 3; progress[1].stars = 3; progress[2].stars = 2;
       state.hintQuad = TH.quadrantOf(state.scene.diffs[8]);
       state.hintUntil = now + 1.1;
       state.lensOn = true;

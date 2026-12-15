@@ -13,7 +13,7 @@
   function drawHintSweep(ctx, quad, sweepT, t) {
     var qx = quad.qx, qy = quad.qy, qw = 300, qh = 275;
     ctx.save();
-    ctx.fillStyle = 'rgba(255,205,80,0.20)';
+    ctx.fillStyle = 'rgba(255,205,80,0.32)';
     ctx.fillRect(qx, qy, qw, qh);
     // beam pivoting from the quadrant's top-inner corner
     var pivotX = qx === 0 ? qx + qw : qx;

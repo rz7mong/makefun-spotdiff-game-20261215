@@ -50,6 +50,14 @@
     ctx.fillText('CHOOSE A SCENE', 640, 66);
     TH.drawStar(ctx, 268, 66, 24, t * 0.6, TH.GOLD);
     TH.drawStar(ctx, 1012, 66, 24, -t * 0.6, TH.GOLD);
+    // banked-stars + total-differences pill, top right
+    var banked = progress.reduce(function (a, p) { return a + (p.stars || 0); }, 0);
+    TH.rr(ctx, 1036, 40, 228, 52, 26);
+    ctx.fillStyle = TH.GOLD; ctx.fill();
+    ctx.lineWidth = 4.5; ctx.strokeStyle = TH.NAVY; ctx.stroke();
+    ctx.font = '900 24px "Trebuchet MS", Verdana, sans-serif';
+    ctx.fillStyle = TH.NAVY;
+    ctx.fillText('\u2605 ' + banked + '/24 · 79 DIFFS', 1150, 67);
 
     TH.SCENES.forEach(function (scene, i) {
       var r = cardRect(i);
@@ -80,23 +88,23 @@
       ctx.fillText(String(i + 1), r.x + 34, r.y + 35);
       // name + diff count
       ctx.fillStyle = TH.NAVY;
-      var nameSize = 27;
+      var nameSize = 30;
       ctx.font = '900 ' + nameSize + 'px "Trebuchet MS", Verdana, sans-serif';
       while (ctx.measureText(scene.name).width > r.w - 24 && nameSize > 17) {
         nameSize -= 1;
         ctx.font = '900 ' + nameSize + 'px "Trebuchet MS", Verdana, sans-serif';
       }
       ctx.fillText(scene.name, r.x + r.w / 2, r.y + 176);
-      ctx.font = '800 21px "Trebuchet MS", Verdana, sans-serif';
-      ctx.fillStyle = '#5a6e85';
+      ctx.font = '900 25px "Trebuchet MS", Verdana, sans-serif';
+      ctx.fillStyle = TH.CORAL;
       ctx.fillText(scene.diffs.length + ' DIFFERENCES · ' + TH.fmtTime(scene.seconds),
                    r.x + r.w / 2, r.y + 204);
       // stars
       for (var s = 0; s < 3; s++)
-        TH.drawStar(ctx, r.x + 42 + s * 42, r.y + 234, 17, -Math.PI / 2,
+        TH.drawStar(ctx, r.x + 46 + s * 54, r.y + 234, 24, -Math.PI / 2,
                     s < (prog.stars || 0) ? TH.GOLD : 'rgba(18,53,91,0.16)');
       // best time
-      ctx.font = '900 20px "Trebuchet MS", Verdana, sans-serif';
+      ctx.font = '900 23px "Trebuchet MS", Verdana, sans-serif';
       ctx.fillStyle = TH.NAVY;
       ctx.textAlign = 'right';
       ctx.fillText(prog.best ? 'BEST ' + TH.fmtTime(prog.best) : 'BEST --:--',

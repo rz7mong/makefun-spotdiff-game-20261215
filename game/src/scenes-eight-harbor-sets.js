@@ -160,7 +160,7 @@
       flyKind: 'gull', stallKind: 'stall', postKind: 'lamp', personKind: 'person',
       vehicleKind: 'boat', crateKind: 'crate', barrelKind: 'barrel',
       waveKind: 'wave', heroKind: null, ground: 'nightwater', decor: 'stars',
-      sky: ['#2b2a6b', '#6a4c93'], hill: '#3d348b', groundColor: '#1d3557',
+      sky: ['#3a3486', '#8a63b8'], hill: '#4a4098', groundColor: '#274b73',
       colors: { sun: '#ffe9a8', cloud: '#574b90', fly: ['#cfc7ff', CORAL, GOLD],
         flag: [CORAL, GOLD, PINK, TURQ], building: ['#4a3f78', '#5c4a8a', '#43356e', '#5c4a8a', '#4a3f78'],
         roof: [CORAL, GOLD, PINK, CORAL, GOLD], stall: [CORAL, GOLD, PINK, TURQ],
